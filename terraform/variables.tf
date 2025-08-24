@@ -38,6 +38,24 @@ variable "iot_hub_capacity" {
   }
 }
 
+variable "vnet_address_space" {
+  description = "Address space for the virtual network"
+  type        = list(string)
+  default     = ["10.100.0.0/16"]
+}
+
+variable "iot_subnet_prefix" {
+  description = "Address prefix for IoT Hub subnet"
+  type        = list(string)
+  default     = ["10.100.10.0/24"]
+}
+
+variable "app_subnet_prefix" {
+  description = "Address prefix for application subnet"
+  type        = list(string)
+  default     = ["10.100.20.0/24"]
+}
+
 variable "tags" {
   description = "Tags to apply to resources"
   type        = map(string)

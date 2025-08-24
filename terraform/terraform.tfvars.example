@@ -11,6 +11,11 @@ location = "eastus"
 # Project Name (will be used as prefix for all resources)
 project_name = "mylab"
 
+# Network Configuration
+vnet_address_space = ["10.100.0.0/16"]
+iot_subnet_prefix  = ["10.100.10.0/24"]
+app_subnet_prefix  = ["10.100.20.0/24"]
+
 # IoT Hub Configuration
 iot_hub_sku      = "S1"  # F1=Free, S1=Standard, S2=Standard, S3=Standard
 iot_hub_capacity = 1     # Number of units (1-10)
