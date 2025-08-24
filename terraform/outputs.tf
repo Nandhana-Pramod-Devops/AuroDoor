@@ -15,6 +15,12 @@ output "iot_hub_hostname" {
   value       = azurerm_iothub.main.hostname
 }
 
+output "iot_hub_connection_string" {
+  description = "IoT Hub connection string"
+  value       = azurerm_iothub_shared_access_policy.main.primary_connection_string
+  sensitive   = true
+}
+
 output "cosmos_db_account_name" {
   description = "Name of the Cosmos DB account"
   value       = azurerm_cosmosdb_account.main.name
