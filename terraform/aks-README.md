@@ -1,8 +1,8 @@
-# 🚢 AKS Cluster Configuration
+#  AKS Cluster Configuration
 
 This document describes the Azure Kubernetes Service (AKS) cluster configuration for the Auro IoT Platform.
 
-## 🏗️ Architecture Overview
+##  Architecture Overview
 
 ```
 Auro VPC (10.100.0.0/16)
@@ -13,7 +13,7 @@ Auro VPC (10.100.0.0/16)
     └── User Pool (1-5 nodes)
 ```
 
-## 🔧 AKS Configuration
+##  AKS Configuration
 
 ### **Network Profile**
 - **Network Plugin**: Azure CNI
@@ -38,15 +38,7 @@ Auro VPC (10.100.0.0/16)
 - **Taints**: `node-type=user:NoSchedule`
 - **Labels**: `node-type=user`, `environment=<env>`
 
-## 🌍 Environment-Specific Configuration
-
-| Environment | VM Size | System Nodes | User Nodes | Container Registry |
-|-------------|---------|--------------|------------|-------------------|
-| **Dev** | Standard_B2s | 1-3 | 1-5 | ❌ Disabled |
-| **Stage** | Standard_D2s_v3 | 1-3 | 1-5 | ✅ Enabled |
-| **Prod** | Standard_D4s_v3 | 1-3 | 1-5 | ✅ Enabled |
-
-## 🔒 Security Features
+## Security Features
 
 ### **Network Security Group Rules**
 - **Kubernetes API**: Port 443
@@ -65,7 +57,6 @@ Auro VPC (10.100.0.0/16)
 - **OMS Agent**: Environment-dependent
 - **Retention**: 30 days
 
-## 🚀 Deployment
 
 ### **Prerequisites**
 ```bash
@@ -98,7 +89,7 @@ kubectl get nodes
 kubectl get pods --all-namespaces
 ```
 
-## 📦 Container Registry Integration
+## Container Registry Integration
 
 ### **Azure Container Registry (ACR)**
 - **SKU**: Basic (dev/stage) or Standard (prod)

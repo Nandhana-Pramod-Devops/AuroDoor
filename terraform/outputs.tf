@@ -119,3 +119,63 @@ output "container_registry_login_server" {
   description = "Login server of the Azure Container Registry"
   value       = var.enable_container_registry ? azurerm_container_registry.main[0].login_server : null
 }
+
+# =============================================================================
+# SECURITY OUTPUTS
+# =============================================================================
+
+output "key_vault_name" {
+  description = "Name of the Key Vault"
+  value       = azurerm_key_vault.main.name
+}
+
+output "key_vault_id" {
+  description = "ID of the Key Vault"
+  value       = azurerm_key_vault.main.id
+}
+
+output "key_vault_uri" {
+  description = "URI of the Key Vault"
+  value       = azurerm_key_vault.main.vault_uri
+}
+
+output "iot_hub_identity_id" {
+  description = "ID of the IoT Hub managed identity"
+  value       = azurerm_user_assigned_identity.iot_hub.id
+}
+
+output "iot_hub_identity_principal_id" {
+  description = "Principal ID of the IoT Hub managed identity"
+  value       = azurerm_user_assigned_identity.iot_hub.principal_id
+}
+
+output "aks_identity_id" {
+  description = "ID of the AKS managed identity"
+  value       = azurerm_user_assigned_identity.aks.id
+}
+
+output "aks_identity_principal_id" {
+  description = "Principal ID of the AKS managed identity"
+  value       = azurerm_user_assigned_identity.aks.principal_id
+}
+
+output "app_identity_id" {
+  description = "ID of the application managed identity"
+  value       = azurerm_user_assigned_identity.app.id
+}
+
+output "app_identity_principal_id" {
+  description = "Principal ID of the application managed identity"
+  value       = azurerm_user_assigned_identity.app.principal_id
+}
+
+output "key_vault_secret_names" {
+  description = "Names of secrets stored in Key Vault"
+  value = [
+    azurerm_key_vault_secret.iot_hub_connection_string.name,
+    azurerm_key_vault_secret.cosmos_db_connection_string.name,
+    azurerm_key_vault_secret.cosmos_db_endpoint.name,
+    azurerm_key_vault_secret.cosmos_db_key.name,
+    azurerm_key_vault_secret.cosmos_db_name.name
+  ]
+}

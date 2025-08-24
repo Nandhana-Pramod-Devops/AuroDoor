@@ -16,6 +16,9 @@ enable_diagnostic_settings = true
 enable_private_endpoints = true
 enable_container_registry = true
 
+# Security configuration for production
+# Note: Full security with private endpoints and monitoring
+
 # Additional tags for production
 tags = {
   Purpose     = "production"

@@ -16,6 +16,9 @@ enable_diagnostic_settings = true
 enable_private_endpoints = false
 enable_container_registry = true
 
+# Security configuration for staging
+# Note: Key Vault with monitoring but public access for testing
+
 # Additional tags for staging
 tags = {
   Purpose     = "staging"

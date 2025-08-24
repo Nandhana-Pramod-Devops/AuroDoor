@@ -184,6 +184,13 @@ locals {
     "10.300.30.0/24"  # prod
   ]
   
+  # Key Vault subnet configuration
+  keyvault_subnet_prefix = [
+    var.environment == "dev"   ? "10.100.40.0/24" :
+    var.environment == "stage" ? "10.200.40.0/24" :
+    "10.300.40.0/24"  # prod
+  ]
+  
   # IoT Hub configuration
   iot_hub_sku = var.iot_hub_sku != null ? var.iot_hub_sku : "F1"  # Free tier for all environments
   

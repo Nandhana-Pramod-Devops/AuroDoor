@@ -16,6 +16,9 @@ enable_private_endpoints = false
 enable_diagnostic_settings = false
 enable_container_registry = false
 
+# Security configuration for development
+# Note: Key Vault is enabled but with public access for development
+
 # Additional tags for development
 tags = {
   Purpose     = "development"
