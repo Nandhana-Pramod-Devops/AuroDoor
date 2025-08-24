@@ -102,7 +102,7 @@ curl http://localhost:3000/
 npm run dev
 ```
 
-### Manual restart:
+#### Manual restart:
 ```bash
 # Stop: Ctrl+C
 # Start: npm start
