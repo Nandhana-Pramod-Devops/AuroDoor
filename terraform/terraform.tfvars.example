@@ -1,29 +1,59 @@
-# My-lab IoT Platform - Example Configuration
-# Copy this file to terraform.tfvars and modify as needed
+# Auro IoT Platform - Multi-Environment Configuration
+# 
+# USAGE:
+# 1. For Development:   terraform apply -var-file="environments/dev.tfvars"
+# 2. For Staging:       terraform apply -var-file="environments/stage.tfvars"
+# 3. For Production:    terraform apply -var-file="environments/prod.tfvars"
+#
+# Or copy this file to terraform.tfvars and modify for your environment
 
-# Resource Group
-resource_group_name = "my-lab-iot-rg"
+# =============================================================================
+# ENVIRONMENT CONFIGURATION
+# =============================================================================
 
-# Location (choose one close to you)
+# Choose your environment (dev, stage, prod)
+environment = "dev"
+
+# Azure region for resources
 location = "eastus"
 # Other options: westus, centralus, northeurope, westeurope, eastasia, southeastasia
 
-# Project Name (will be used as prefix for all resources)
-project_name = "mylab"
+# Project name prefix (will be used for resource naming)
+project_name = "auro"
 
-# Network Configuration
-vnet_address_space = ["10.100.0.0/16"]
-iot_subnet_prefix  = ["10.100.10.0/24"]
-app_subnet_prefix  = ["10.100.20.0/24"]
+# =============================================================================
+# OPTIONAL OVERRIDES (leave null to use environment defaults)
+# =============================================================================
 
-# IoT Hub Configuration
-iot_hub_sku      = "S1"  # F1=Free, S1=Standard, S2=Standard, S3=Standard
-iot_hub_capacity = 1     # Number of units (1-10)
+# Resource Group (optional - will be auto-generated if null)
+# resource_group_name = null
 
-# Tags
+# Network Configuration (optional - will be auto-generated if null)
+# vnet_address_space = null
+# iot_subnet_prefix  = null
+# app_subnet_prefix  = null
+
+# IoT Hub Configuration (optional - will be auto-generated if null)
+# iot_hub_sku      = null  # F1=Free, S1=Standard, S2=Standard, S3=Standard
+# iot_hub_capacity = null  # Number of units (1-10)
+
+# Cosmos DB Configuration
+# cosmos_db_consistency_level = "Session"
+# cosmos_db_enable_serverless = true
+
+# Security Configuration
+# enable_private_endpoints = false
+# enable_diagnostic_settings = true
+
+# =============================================================================
+# ADDITIONAL TAGS
+# =============================================================================
+
+# Additional tags to apply to all resources
 tags = {
-  Environment = "lab"
-  Project     = "iot-platform"
-  Owner       = "dev"
-  CostCenter  = "lab"
+  # Environment-specific tags will be auto-added
+  # Add your custom tags here
+  Owner       = "your-name"
+  CostCenter  = "your-cost-center"
+  Project     = "auro-iot-platform"
 }

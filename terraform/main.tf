@@ -20,18 +20,18 @@ provider "azurerm" {
 
 # Resource Group
 resource "azurerm_resource_group" "main" {
-  name     = var.resource_group_name
+  name     = local.resource_group_name
   location = var.location
-  tags     = var.tags
+  tags     = local.common_tags
 }
 
 # Custom VPC (Virtual Network)
 resource "azurerm_virtual_network" "auro_vpc" {
-  name                = "Auro-vpc"
+  name                = local.vnet_name
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  address_space       = var.vnet_address_space
-  tags                = var.tags
+  address_space       = local.vnet_address_space
+  tags                = local.common_tags
 }
 
 # IoT Hub Subnet
@@ -39,7 +39,7 @@ resource "azurerm_subnet" "iot_subnet" {
   name                 = "iot-subnet"
   resource_group_name  = azurerm_resource_group.main.name
   virtual_network_name = azurerm_virtual_network.auro_vpc.name
-  address_prefixes     = var.iot_subnet_prefix
+  address_prefixes     = local.iot_subnet_prefix
 }
 
 # Application Subnet (for future Node.js app)
@@ -47,7 +47,7 @@ resource "azurerm_subnet" "app_subnet" {
   name                 = "app-subnet"
   resource_group_name  = azurerm_resource_group.main.name
   virtual_network_name = azurerm_virtual_network.auro_vpc.name
-  address_prefixes     = var.app_subnet_prefix
+  address_prefixes     = local.app_subnet_prefix
 }
 
 # Network Security Group for IoT Hub
@@ -55,7 +55,7 @@ resource "azurerm_network_security_group" "iot_nsg" {
   name                = "iot-nsg"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
-  tags                = var.tags
+  tags                = local.common_tags
 
   security_rule {
     name                       = "HTTPS"
@@ -114,14 +114,14 @@ resource "azurerm_subnet_network_security_group_association" "iot" {
 
 # IoT Hub
 resource "azurerm_iothub" "main" {
-  name                = "${var.project_name}-iothub-${random_string.suffix.result}"
+  name                = "${local.iot_hub_name}-${random_string.suffix.result}"
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
-  tags                = var.tags
+  tags                = local.common_tags
 
   sku {
-    name     = var.iot_hub_sku
-    capacity = var.iot_hub_capacity
+    name     = local.iot_hub_sku
+    capacity = local.iot_hub_capacity
   }
 }
 
@@ -138,15 +138,15 @@ resource "azurerm_iothub_shared_access_policy" "main" {
 
 # Cosmos DB Account
 resource "azurerm_cosmosdb_account" "main" {
-  name                = "${var.project_name}-cosmos-${random_string.suffix.result}"
+  name                = "${local.cosmos_db_name}-${random_string.suffix.result}"
   location            = azurerm_resource_group.main.location
   resource_group_name = azurerm_resource_group.main.name
   offer_type          = "Standard"
   kind                = "GlobalDocumentDB"
-  tags                = var.tags
+  tags                = local.common_tags
 
   consistency_policy {
-    consistency_level = "Session"
+    consistency_level = var.cosmos_db_consistency_level
   }
 
   geo_location {
@@ -154,8 +154,11 @@ resource "azurerm_cosmosdb_account" "main" {
     failover_priority = 0
   }
 
-  capabilities {
-    name = "EnableServerless"
+  dynamic "capabilities" {
+    for_each = var.cosmos_db_enable_serverless ? [1] : []
+    content {
+      name = "EnableServerless"
+    }
   }
 }
 
