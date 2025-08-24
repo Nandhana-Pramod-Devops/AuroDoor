@@ -14,6 +14,7 @@ cosmos_db_enable_serverless = true
 # Enable monitoring for staging
 enable_diagnostic_settings = true
 enable_private_endpoints = false
+enable_container_registry = true
 
 # Additional tags for staging
 tags = {

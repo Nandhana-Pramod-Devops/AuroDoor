@@ -14,6 +14,7 @@ cosmos_db_enable_serverless = false
 # Enable all security and monitoring features
 enable_diagnostic_settings = true
 enable_private_endpoints = true
+enable_container_registry = true
 
 # Additional tags for production
 tags = {

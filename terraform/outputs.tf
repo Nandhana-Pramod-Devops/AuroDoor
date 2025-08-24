@@ -50,3 +50,72 @@ output "app_subnet_id" {
   description = "ID of the application subnet"
   value       = azurerm_subnet.app_subnet.id
 }
+
+# =============================================================================
+# AKS OUTPUTS
+# =============================================================================
+
+output "aks_cluster_name" {
+  description = "Name of the AKS cluster"
+  value       = azurerm_kubernetes_cluster.main.name
+}
+
+output "aks_cluster_id" {
+  description = "ID of the AKS cluster"
+  value       = azurerm_kubernetes_cluster.main.id
+}
+
+output "aks_kube_config" {
+  description = "Kubeconfig for the AKS cluster"
+  value       = azurerm_kubernetes_cluster.main.kube_config_raw
+  sensitive   = true
+}
+
+output "aks_host" {
+  description = "AKS cluster host"
+  value       = azurerm_kubernetes_cluster.main.kube_config[0].host
+}
+
+output "aks_username" {
+  description = "AKS cluster username"
+  value       = azurerm_kubernetes_cluster.main.kube_config[0].username
+}
+
+output "aks_password" {
+  description = "AKS cluster password"
+  value       = azurerm_kubernetes_cluster.main.kube_config[0].password
+  sensitive   = true
+}
+
+output "aks_client_certificate" {
+  description = "AKS cluster client certificate"
+  value       = base64decode(azurerm_kubernetes_cluster.main.kube_config[0].client_certificate)
+  sensitive   = true
+}
+
+output "aks_client_key" {
+  description = "AKS cluster client key"
+  value       = base64decode(azurerm_kubernetes_cluster.main.kube_config[0].client_key)
+  sensitive   = true
+}
+
+output "aks_cluster_ca_certificate" {
+  description = "AKS cluster CA certificate"
+  value       = base64decode(azurerm_kubernetes_cluster.main.kube_config[0].cluster_ca_certificate)
+  sensitive   = true
+}
+
+output "aks_subnet_id" {
+  description = "ID of the AKS subnet"
+  value       = azurerm_subnet.aks_subnet.id
+}
+
+output "container_registry_name" {
+  description = "Name of the Azure Container Registry"
+  value       = var.enable_container_registry ? azurerm_container_registry.main[0].name : null
+}
+
+output "container_registry_login_server" {
+  description = "Login server of the Azure Container Registry"
+  value       = var.enable_container_registry ? azurerm_container_registry.main[0].login_server : null
+}

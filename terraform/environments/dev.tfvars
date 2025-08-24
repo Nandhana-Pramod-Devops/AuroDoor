@@ -14,6 +14,7 @@ cosmos_db_enable_serverless = true
 # Disable expensive features for dev
 enable_private_endpoints = false
 enable_diagnostic_settings = false
+enable_container_registry = false
 
 # Additional tags for development
 tags = {

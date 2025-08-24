@@ -103,6 +103,22 @@ variable "cosmos_db_enable_serverless" {
 }
 
 # =============================================================================
+# AKS CONFIGURATION
+# =============================================================================
+
+variable "kubernetes_version" {
+  description = "Kubernetes version for AKS cluster"
+  type        = string
+  default     = "1.28.5"
+}
+
+variable "enable_container_registry" {
+  description = "Enable Azure Container Registry"
+  type        = bool
+  default     = true
+}
+
+# =============================================================================
 # SECURITY CONFIGURATION
 # =============================================================================
 
@@ -161,10 +177,34 @@ locals {
     "10.300.20.0/24"  # prod
   ]
   
+  # AKS subnet configuration
+  aks_subnet_prefix = [
+    var.environment == "dev"   ? "10.100.30.0/24" :
+    var.environment == "stage" ? "10.200.30.0/24" :
+    "10.300.30.0/24"  # prod
+  ]
+  
   # IoT Hub configuration
   iot_hub_sku = var.iot_hub_sku != null ? var.iot_hub_sku : "F1"  # Free tier for all environments
   
   iot_hub_capacity = var.iot_hub_capacity != null ? var.iot_hub_capacity : 1  # 1 unit for all environments
+  
+  # AKS configuration
+  aks_name = "${var.project_name}-aks${local.env_suffix}"
+  
+  # AKS VM size based on environment
+  aks_vm_size = var.environment == "dev" ? "Standard_B2s" : (
+    var.environment == "stage" ? "Standard_D2s_v3" : "Standard_D4s_v3"
+  )
+  
+  # AKS node count based on environment
+  aks_node_count = var.environment == "dev" ? 1 : (
+    var.environment == "stage" ? 2 : 3
+  )
+  
+  aks_user_node_count = var.environment == "dev" ? 1 : (
+    var.environment == "stage" ? 2 : 3
+  )
   
   # Environment-specific tags
   common_tags = merge(var.tags, {
