@@ -17,7 +17,7 @@ output "iot_hub_hostname" {
 
 output "iot_hub_connection_string" {
   description = "IoT Hub connection string"
-  value       = azurerm_iothub_shared_access_policy.main.primary_connection_string
+  value       = "HostName=${azurerm_iothub.main.hostname};SharedAccessKeyName=iothubowner;SharedAccessKey=${azurerm_iothub.main.shared_access_policy[0].primary_key}"
   sensitive   = true
 }
 
@@ -74,11 +74,13 @@ output "aks_kube_config" {
 output "aks_host" {
   description = "AKS cluster host"
   value       = azurerm_kubernetes_cluster.main.kube_config[0].host
+  sensitive   = true
 }
 
 output "aks_username" {
   description = "AKS cluster username"
   value       = azurerm_kubernetes_cluster.main.kube_config[0].username
+  sensitive   = true
 }
 
 output "aks_password" {

@@ -109,7 +109,7 @@ variable "cosmos_db_enable_serverless" {
 variable "kubernetes_version" {
   description = "Kubernetes version for AKS cluster"
   type        = string
-  default     = "1.28.5"
+  default     = "1.33.2"
 }
 
 variable "enable_container_registry" {

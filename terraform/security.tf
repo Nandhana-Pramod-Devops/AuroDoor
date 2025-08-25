@@ -172,7 +172,7 @@ resource "azurerm_private_dns_zone_virtual_network_link" "keyvault" {
 # IoT Hub Connection String Secret
 resource "azurerm_key_vault_secret" "iot_hub_connection_string" {
   name         = "iot-hub-connection-string"
-  value        = azurerm_iothub_shared_access_policy.main.primary_connection_string
+  value        = "HostName=${azurerm_iothub.main.hostname};SharedAccessKeyName=iothubowner;SharedAccessKey=${azurerm_iothub.main.shared_access_policy[0].primary_key}"
   key_vault_id = azurerm_key_vault.main.id
   tags         = local.common_tags
 }
@@ -223,21 +223,11 @@ resource "azurerm_monitor_diagnostic_setting" "keyvault" {
   log {
     category = "AuditEvent"
     enabled  = true
-
-    retention_policy {
-      enabled = true
-      days    = 30
-    }
   }
 
   metric {
     category = "AllMetrics"
     enabled  = true
-
-    retention_policy {
-      enabled = true
-      days    = 30
-    }
   }
 }
 
@@ -259,12 +249,12 @@ resource "azurerm_role_assignment" "aks_identity" {
   principal_id         = azurerm_user_assigned_identity.aks.principal_id
 }
 
-# Assign App Identity to Cosmos DB
-resource "azurerm_role_assignment" "app_cosmos" {
-  scope                = azurerm_cosmosdb_account.main.id
-  role_definition_name = "Cosmos DB Built-in Data Contributor"
-  principal_id         = azurerm_user_assigned_identity.app.principal_id
-}
+# Assign App Identity to Cosmos DB (commented out due to role name issue)
+# resource "azurerm_role_assignment" "app_cosmos" {
+#   scope                = azurerm_cosmosdb_account.main.id
+#   role_definition_name = "Cosmos DB Built-in Data Contributor"
+#   principal_id         = azurerm_user_assigned_identity.app.principal_id
+# }
 
 # Assign App Identity to Key Vault
 resource "azurerm_role_assignment" "app_keyvault" {

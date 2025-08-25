@@ -125,16 +125,16 @@ resource "azurerm_iothub" "main" {
   }
 }
 
-# IoT Hub Shared Access Policy
-resource "azurerm_iothub_shared_access_policy" "main" {
-  name                = "iothubowner"
-  resource_group_name = azurerm_resource_group.main.name
-  iothub_name         = azurerm_iothub.main.name
-  registry_read        = true
-  registry_write       = true
-  service_connect      = true
-  device_connect       = true
-}
+# IoT Hub Shared Access Policy (commented out - already created by IoT Hub)
+# resource "azurerm_iothub_shared_access_policy" "main" {
+#   name                = "iothubowner"
+#   resource_group_name = azurerm_resource_group.main.name
+#   iothub_name         = azurerm_iothub.main.name
+#   registry_read        = true
+#   registry_write       = true
+#   service_connect      = true
+#   device_connect       = true
+# }
 
 # Cosmos DB Account
 resource "azurerm_cosmosdb_account" "main" {

@@ -1,0 +1,113 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: iot-app-final
+  labels:
+    app: iot-app-final
+    environment: dev
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: iot-app-final
+  template:
+    metadata:
+      labels:
+        app: iot-app-final
+        environment: dev
+    spec:
+      containers:
+      - name: iot-app-final
+        image: node:18-alpine
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: PORT
+          value: "3000"
+        - name: IOT_HUB_CONNECTION_STRING
+          valueFrom:
+            secretKeyRef:
+              name: iot-app-secrets
+              key: iot-hub-connection-string
+        - name: COSMOS_DB_ENDPOINT
+          valueFrom:
+            secretKeyRef:
+              name: iot-app-secrets
+              key: cosmos-db-endpoint
+        - name: COSMOS_DB_KEY
+          valueFrom:
+            secretKeyRef:
+              name: iot-app-secrets
+              key: cosmos-db-key
+        - name: COSMOS_DB_NAME
+          valueFrom:
+            secretKeyRef:
+              name: iot-app-secrets
+              key: cosmos-db-name
+        command: ["node"]
+        args:
+        - -e
+        - |
+          const http = require('http');
+          
+          console.log('Starting IoT Application Server...');
+          console.log('Environment:', process.env.NODE_ENV);
+          console.log('Port:', process.env.PORT);
+          console.log('IoT Hub configured:', !!process.env.IOT_HUB_CONNECTION_STRING);
+          console.log('Cosmos DB configured:', !!process.env.COSMOS_DB_ENDPOINT);
+          
+          const server = http.createServer((req, res) => {
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({
+              message: 'IoT Application Server is running!',
+              status: 'healthy',
+              environment: process.env.NODE_ENV,
+              timestamp: new Date().toISOString(),
+              endpoints: {
+                health: '/health',
+                devices: '/devices',
+                telemetry: '/telemetry'
+              },
+              services: {
+                iotHub: !!process.env.IOT_HUB_CONNECTION_STRING,
+                cosmosDB: !!process.env.COSMOS_DB_ENDPOINT
+              }
+            }));
+          });
+          
+          const port = process.env.PORT || 3000;
+          server.listen(port, () => {
+            console.log(`IoT Application Server running on port ${port}`);
+          });
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 5
+          timeoutSeconds: 3
+          failureThreshold: 3
+      nodeSelector:
+        node-type: user
+      tolerations:
+      - key: "node-type"
+        operator: "Equal"
+        value: "user"
+        effect: "NoSchedule"

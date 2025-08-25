@@ -115,7 +115,6 @@ resource "azurerm_kubernetes_cluster" "main" {
     network_policy     = "azure"
     service_cidr       = "10.0.0.0/16"
     dns_service_ip     = "10.0.0.10"
-    docker_bridge_cidr = "172.17.0.1/16"
     outbound_type      = "loadBalancer"
   }
 
@@ -138,18 +137,19 @@ resource "azurerm_kubernetes_cluster" "main" {
     type = "SystemAssigned"
   }
 
-  # Addon Profile
-  addon_profile {
-    oms_agent {
-      enabled                    = var.enable_diagnostic_settings
-      log_analytics_workspace_id = var.enable_diagnostic_settings ? azurerm_log_analytics_workspace.aks[0].id : null
+  # OMS Agent (Azure Monitor) - Only enable if diagnostic settings are enabled
+  dynamic "oms_agent" {
+    for_each = var.enable_diagnostic_settings ? [1] : []
+    content {
+      log_analytics_workspace_id = azurerm_log_analytics_workspace.aks[0].id
     }
   }
 
   # RBAC
-  role_based_access_control {
-    enabled = true
-  }
+  local_account_disabled = false
+
+  # Support Plan
+  support_plan = "KubernetesOfficial"
 
   # Auto Scaling
   auto_scaler_profile {
