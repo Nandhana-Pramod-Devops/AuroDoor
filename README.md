@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository contains the complete infrastructure and application code for the AuroDoor IoT platform, built on Microsoft Azure using Infrastructure as Code principles.
+This repository contains the complete infrastructure and application code for the IoT platform, built on Microsoft Azure using Infrastructure as Code principles.
 
 ## Architecture
 
