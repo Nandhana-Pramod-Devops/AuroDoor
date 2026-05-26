@@ -1,4 +1,4 @@
-# IoT Platform Infrastructure - AuroDoor Project
+# IoT Platform Infrastructure - Project
 
 ## Overview
 
